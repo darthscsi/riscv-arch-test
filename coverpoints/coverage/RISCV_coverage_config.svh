@@ -347,6 +347,9 @@
 `ifdef ZVBC_COVERAGE
   `include "Zvbc_coverage.svh"
 `endif
+`ifdef ZVBC32E_COVERAGE
+  `include "Zvbc32e_coverage.svh"
+`endif
 `ifdef ZVE32F_COVERAGE
   `include "Zve32f_coverage.svh"
 `endif

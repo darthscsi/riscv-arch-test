@@ -346,6 +346,9 @@
     `ifdef COVER_ZVBC
         zvbc_sample(hart, issue, ins);
     `endif
+    `ifdef COVER_ZVBC32E
+        zvbc32e_sample(hart, issue, ins);
+    `endif
     `ifdef COVER_ZVE32F
         zve32f_sample(hart, issue, ins);
     `endif

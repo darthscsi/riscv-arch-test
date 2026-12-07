@@ -131,6 +131,46 @@
   ZVABD_WORD 0x3E, 4, _zvabd_vd, _zvabd_vs2, _zvabd_op1, _zvabd_vm
 .endm
 
+// Zvbc32e defines vclmul and vclmulh for SEW=8, 16 and 32 with the Zvbc encodings:
+// funct6 vclmul=0x0C, vclmulh=0x0D; funct3 OPMVV=2, OPMVX=6.
+// Assemblers accept these mnemonics only with Zvbc, which a Zvbc32e test does not
+// require, so emit the encodings directly when -march does not include Zvbc.
+#ifndef __riscv_zvbc
+
+.macro vclmul.vv vd, vs2, vs1, m=
+  ZVABD_VREG _zvbc32e_vd, \vd
+  ZVABD_VREG _zvbc32e_vs2, \vs2
+  ZVABD_VREG _zvbc32e_op1, \vs1
+  ZVABD_VM _zvbc32e_vm, \m
+  ZVABD_WORD 0x0C, 2, _zvbc32e_vd, _zvbc32e_vs2, _zvbc32e_op1, _zvbc32e_vm
+.endm
+
+.macro vclmul.vx vd, vs2, rs1, m=
+  ZVABD_VREG _zvbc32e_vd, \vd
+  ZVABD_VREG _zvbc32e_vs2, \vs2
+  ZVABD_XREG _zvbc32e_op1, \rs1
+  ZVABD_VM _zvbc32e_vm, \m
+  ZVABD_WORD 0x0C, 6, _zvbc32e_vd, _zvbc32e_vs2, _zvbc32e_op1, _zvbc32e_vm
+.endm
+
+.macro vclmulh.vv vd, vs2, vs1, m=
+  ZVABD_VREG _zvbc32e_vd, \vd
+  ZVABD_VREG _zvbc32e_vs2, \vs2
+  ZVABD_VREG _zvbc32e_op1, \vs1
+  ZVABD_VM _zvbc32e_vm, \m
+  ZVABD_WORD 0x0D, 2, _zvbc32e_vd, _zvbc32e_vs2, _zvbc32e_op1, _zvbc32e_vm
+.endm
+
+.macro vclmulh.vx vd, vs2, rs1, m=
+  ZVABD_VREG _zvbc32e_vd, \vd
+  ZVABD_VREG _zvbc32e_vs2, \vs2
+  ZVABD_XREG _zvbc32e_op1, \rs1
+  ZVABD_VM _zvbc32e_vm, \m
+  ZVABD_WORD 0x0D, 6, _zvbc32e_vd, _zvbc32e_vs2, _zvbc32e_op1, _zvbc32e_vm
+.endm
+
+#endif
+
 #endif
 
 #endif

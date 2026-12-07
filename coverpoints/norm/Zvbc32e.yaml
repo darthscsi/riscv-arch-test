@@ -1,0 +1,33 @@
+# Mapping of normative rules to coverpoints for the Zvbc32e test suite
+#
+# Zvbc32e defines the vector carry-less multiplication instructions (vclmul, vclmulh) for
+# SEW of 8, 16 and 32. They use the encodings that Zvbc defines for SEW=64. The two
+# extensions are independent. The vclmul_op and vclmulh_op rules are homed in Zvbc.yaml and
+# describe 64-bit elements until the Zvbc32e specification is merged.
+
+# Remove once Zvbc32e's rules are tagged in the ISA manual snapshot
+untagged_upstream: riscv/riscv-isa-manual#2369
+
+normative_rule_definitions:
+  # These instructions are defined for SEW=8, 16, 32. (Zvbc32e)
+  #
+  # Representative coverpoints; cp_asm_count in every Zvbc32e covergroup.
+  # Other SEW values are reserved; see vclmul_sewn8_16_32_rsv and vclmulh_sewn8_16_32_rsv.
+  - name: Zvbc32e_sew8_16_32only
+    coverpoint:
+      [
+        "Zvbc32e8_vclmul_vv_cg/cp_asm_count",
+        "Zvbc32e16_vclmul_vv_cg/cp_asm_count",
+        "Zvbc32e32_vclmul_vv_cg/cp_asm_count",
+        "Zvbc32e8_vclmulh_vx_cg/cp_asm_count",
+        "Zvbc32e16_vclmulh_vx_cg/cp_asm_count",
+        "Zvbc32e32_vclmulh_vx_cg/cp_asm_count",
+      ]
+
+  # SEW is any value other than 8, 16, or 32 [is reserved] (Zvbc32e).
+  - name: vclmul_sewn8_16_32_rsv
+    coverpoint: ["Out-of-Scope: reserved because of CSR state (vtype.sew)"]
+
+  # SEW is any value other than 8, 16, or 32 [is reserved] (Zvbc32e).
+  - name: vclmulh_sewn8_16_32_rsv
+    coverpoint: ["Out-of-Scope: reserved because of CSR state (vtype.sew)"]

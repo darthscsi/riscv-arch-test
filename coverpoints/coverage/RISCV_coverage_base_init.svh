@@ -458,6 +458,10 @@
         `cover_info("//      Zvbc - Enabled");
         `include "Zvbc_coverage_init.svh"
     `endif
+    `ifdef COVER_ZVBC32E
+        `cover_info("//      Zvbc32e - Enabled");
+        `include "Zvbc32e_coverage_init.svh"
+    `endif
     `ifdef COVER_ZVE32F
         `cover_info("//      Zve32f - Enabled");
         `include "Zve32f_coverage_init.svh"
