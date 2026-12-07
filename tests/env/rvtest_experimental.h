@@ -131,6 +131,30 @@
   ZVABD_WORD 0x3E, 4, _zvabd_vd, _zvabd_vs2, _zvabd_op1, _zvabd_vm
 .endm
 
+// Zvkgs defines the vector-scalar forms of the Zvkg instructions in OP-VE (0x77) with
+// funct3 OPMVV=2 and vm=1: vghsh.vs has funct6=0x23, and vgmul.vs has funct6=0x29 and
+// vs1=0x11. Operand order is vd, vs2[, vs1]. There are no masked forms.
+#ifndef __riscv_zvkgs
+
+.macro ZVKGS_WORD funct6, vd, vs2, vs1
+  .word ((\funct6) << 26) | (1 << 25) | ((\vs2) << 20) | ((\vs1) << 15) | (2 << 12) | ((\vd) << 7) | 0x77
+.endm
+
+.macro vghsh.vs vd, vs2, vs1
+  ZVABD_VREG _zvkgs_vd, \vd
+  ZVABD_VREG _zvkgs_vs2, \vs2
+  ZVABD_VREG _zvkgs_vs1, \vs1
+  ZVKGS_WORD 0x23, _zvkgs_vd, _zvkgs_vs2, _zvkgs_vs1
+.endm
+
+.macro vgmul.vs vd, vs2
+  ZVABD_VREG _zvkgs_vd, \vd
+  ZVABD_VREG _zvkgs_vs2, \vs2
+  ZVKGS_WORD 0x29, _zvkgs_vd, _zvkgs_vs2, 0x11
+.endm
+
+#endif
+
 #endif
 
 #endif

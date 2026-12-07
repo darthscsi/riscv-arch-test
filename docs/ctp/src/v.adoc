@@ -176,6 +176,14 @@ include::{testplansdir}/Zvkg.adoc[]
 
 include::norm/Zvkg_norm_rules.adoc[]
 
+==== Zvkgs Vector-Scalar Crypto Galois Field Extension
+
+Zvkgs adds the vector-scalar forms of the Zvkg instructions. Only SEW=32 is defined.
+
+include::{testplansdir}/Zvkgs.adoc[]
+
+include::norm/Zvkgs_norm_rules.adoc[]
+
 ==== Zvkned Vector NIST Encryption and Decryption
 
 Only SEW=32 is defined.

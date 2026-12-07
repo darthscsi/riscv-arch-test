@@ -1453,6 +1453,8 @@ function string disassemble (logic [31:0] instrRaw);
 
     VGHSH_VV:    $sformat(decoded, "vghsh.vv %s, %s, %s", vd, vs2, vs1);
     VGMUL_VV:    $sformat(decoded, "vgmul.vv %s, %s", vd, vs2);
+    VGHSH_VS:    $sformat(decoded, "vghsh.vs %s, %s, %s", vd, vs2, vs1);
+    VGMUL_VS:    $sformat(decoded, "vgmul.vs %s, %s", vd, vs2);
 
     VAESDM_VV:   $sformat(decoded, "vaesdm.vv %s, %s", vd, vs2);
     VAESDM_VS:   $sformat(decoded, "vaesdm.vs %s, %s", vd, vs2);

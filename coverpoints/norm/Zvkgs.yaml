@@ -1,0 +1,25 @@
+# Mapping of normative rules to coverpoints for the Zvkgs test suite
+#
+# Zvkgs defines the vector-scalar forms of the Zvkg instructions (vghsh.vs, vgmul.vs). They
+# read the hash subkey from the scalar element group in vs2 and use it for every element group
+# of vd. Zvkgs depends on Zvkg. The operation rules (vghsh-vv_op, vgmul-vv_op and the rules
+# derived from them) cover both forms and are homed in Zvkg.yaml; they describe only the .vv
+# forms until the Zvkgs specification is merged.
+
+# Remove once Zvkgs's rules are tagged in the ISA manual snapshot
+untagged_upstream: riscv/riscv-isa-manual#2369
+
+normative_rule_definitions:
+  # Only for the .vs form: the vd register group overlaps the vs2 scalar element group
+  # [is reserved].
+  #
+  # The legal case is covered: cp_vd and cp_vs2 use every register for vd and for the scalar
+  # element group without overlap, and cmp_vd_vs1 and cmp_vs1_vs2 use the overlaps that are
+  # not reserved.
+  - name: vghsh-vs_vdovlpvs2_rsv
+    coverpoint: ["Needs test: vghsh.vs with vd overlapping vs2."]
+
+  # Only for the .vs form: the vd register group overlaps the vs2 scalar element group
+  # [is reserved].
+  - name: vgmul-vs_vdovlpvs2_rsv
+    coverpoint: ["Needs test: vgmul.vs with vd overlapping vs2."]

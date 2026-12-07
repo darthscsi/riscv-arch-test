@@ -71,6 +71,10 @@ vvv_egs4_config = InstructionTypeConfig(
         maskable=False,
     ),
 )
+vsv_egs4_config = InstructionTypeConfig(
+    required_params={"vd", "vs1", "vs2"},
+    vector_data=VectorTypeConfig(overlap_constraints={("vd", "vs2")}, egs=4, maskable=False),
+)
 vvv_sha_egs4_config = InstructionTypeConfig(
     required_params={"vd", "vs1", "vs2"},
     vector_data=VectorTypeConfig(overlap_constraints={("vd", "vs1"), ("vd", "vs2")}, egs=4, maskable=False),
@@ -186,6 +190,14 @@ def format_vvv_egs4(
     instr_str: str, test_data: TestData, params: InstructionParams
 ) -> tuple[list[str], list[str], list[str]]:
     return format_vvv_like_type(instr_str, test_data, params, "VVV_EGS4", egs=4)
+
+
+@add_instruction_formatter("VSV_EGS4", vsv_egs4_config)
+def format_vsv_egs4(
+    instr_str: str, test_data: TestData, params: InstructionParams
+) -> tuple[list[str], list[str], list[str]]:
+    # vd, vs2, vs1 where vs2 is a scalar element group, which cannot overlap vd.
+    return format_vvv_like_type(instr_str, test_data, params, "VSV_EGS4", egs=4)
 
 
 @add_instruction_formatter("VVV_SHA_EGS4", vvv_sha_egs4_config)

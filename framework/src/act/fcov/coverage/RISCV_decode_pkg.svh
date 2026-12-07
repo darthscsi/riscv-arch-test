@@ -13,6 +13,10 @@ package RISCV_decode_pkg;
 
     `include "coverage/RISCV_imported_decode_pkg.svh"
 
+    // Zvkgs is not in riscv-opcodes yet (riscv/riscv-opcodes#270).
+    localparam [31:0] VGHSH_VS               = 32'b1000111??????????010?????1110111;
+    localparam [31:0] VGMUL_VS               = 32'b1010011?????10001010?????1110111;
+
     localparam [31:0] VLE8_V                 = 32'b000000?00000?????000?????0000111;
     localparam [31:0] VLE16_V                = 32'b000000?00000?????101?????0000111;
     localparam [31:0] VLE32_V                = 32'b000000?00000?????110?????0000111;
